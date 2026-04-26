@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Icons</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #eef2ff, #e0f2fe);
+      padding: 40px;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    h2 {
+      font-weight: bold;
+      margin-bottom: 30px;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    h4 {
+      margin-top: 30px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    /* ICON CARD */
+    .icon-box {
+      display: inline-block;
+      padding: 20px;
+      margin: 10px;
+      border-radius: 15px;
+      background: #fff;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: 0.3s;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    .icon-box.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .icon-box:hover {
+      transform: translateY(-10px) scale(1.1);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      background: linear-gradient(45deg, #6366f1, #3b82f6);
+      color: white;
+    }
+
+    i {
+      font-size: 28px;
+      transition: 0.3s;
+    }
+
+    /* BUTTON HOVER */
+    .btn-custom {
+      transition: 0.3s;
+    }
+
+    .btn-custom:hover {
+      transform: scale(1.1);
+    }
+
+    /* TEXT ANIMATION */
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="container text-center">
+
+<h2>✨Icons</h2>
+
+<!-- BASIC -->
+<h4>Basic Icons</h4>
+<div>
+  <div class="icon-box"><i class="fas fa-home"></i></div>
+  <div class="icon-box"><i class="fas fa-user"></i></div>
+  <div class="icon-box"><i class="fas fa-envelope"></i></div>
+</div>
+
+<!-- SOCIAL -->
+<h4>Social Icons</h4>
+<div>
+  <div class="icon-box text-primary"><i class="fab fa-facebook"></i></div>
+  <div class="icon-box text-danger"><i class="fab fa-instagram"></i></div>
+  <div class="icon-box text-dark"><i class="fab fa-github"></i></div>
+  <div class="icon-box text-info"><i class="fab fa-linkedin"></i></div>
+</div>
+
+<!-- SIZES -->
+<h4>Sizes</h4>
+<div>
+  <div class="icon-box"><i class="fas fa-star fa-sm"></i></div>
+  <div class="icon-box"><i class="fas fa-star fa-lg"></i></div>
+  <div class="icon-box"><i class="fas fa-star fa-2x"></i></div>
+  <div class="icon-box"><i class="fas fa-star fa-3x"></i></div>
+</div>
+
+<!-- COLORS -->
+<h4>Colors</h4>
+<div>
+  <div class="icon-box text-danger"><i class="fas fa-heart"></i></div>
+  <div class="icon-box text-success"><i class="fas fa-check"></i></div>
+  <div class="icon-box text-warning"><i class="fas fa-times"></i></div>
+</div>
+
+<!-- ANIMATIONS -->
+<h4>Animations</h4>
+<div>
+  <div class="icon-box text-primary"><i class="fas fa-spinner fa-spin fa-2x"></i></div>
+  <div class="icon-box text-success"><i class="fas fa-circle-notch fa-spin fa-2x"></i></div>
+  <div class="icon-box text-danger"><i class="fas fa-sync fa-spin fa-2x"></i></div>
+  <div class="icon-box text-warning"><i class="fas fa-bell fa-shake fa-2x"></i></div>
+</div>
+
+<!-- BUTTONS -->
+<h4>Buttons with Icons</h4>
+<button class="btn btn-primary btn-custom m-2">
+  <i class="fas fa-download"></i> Download
+</button>
+
+<button class="btn btn-success btn-custom m-2">
+  <i class="fas fa-check"></i> Submit
+</button>
+
+<button class="btn btn-danger btn-custom m-2">
+  <i class="fas fa-trash"></i> Delete
+</button>
+
+</div>
+
+<!-- SCROLL ANIMATION -->
+<script>
+  const icons = document.querySelectorAll('.icon-box');
+
+  window.addEventListener('scroll', () => {
+    icons.forEach(icon => {
+      const top = icon.getBoundingClientRect().top;
+      const screenHeight = window.innerHeight;
+
+      if (top < screenHeight - 100) {
+        icon.classList.add('show');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
